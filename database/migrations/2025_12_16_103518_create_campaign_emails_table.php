@@ -12,9 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('campaign_emails', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        $table->id();
+        $table->foreignId('campaign_id')->constrained();
+        $table->string('email');
+        $table->timestamp('sent_at')->nullable();
+        $table->timestamp('opened_at')->nullable();
+        $table->string('status')->default('pending'); // pending, sent, opened, failed
+        $table->string('message_id')->nullable();
+        $table->timestamps();
+
+        $table->unique(['campaign_id', 'email']); // 🔥 NO DUPLICATES
+    });
+
     }
 
     /**

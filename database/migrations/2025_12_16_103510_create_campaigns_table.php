@@ -12,9 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('campaigns', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        $table->id();
+        $table->string('name');
+        $table->foreignId('email_account_id')->constrained();
+        $table->string('subject');
+        $table->longText('body');
+        $table->integer('delay_seconds')->default(60); // interval per email
+        $table->boolean('is_active')->default(true);
+        $table->timestamps();
+});
+
     }
 
     /**

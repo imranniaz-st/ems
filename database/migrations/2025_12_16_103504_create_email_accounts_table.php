@@ -11,10 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('email_accounts', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+       Schema::create('email_accounts', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->string('smtp_host');
+        $table->integer('smtp_port');
+        $table->string('smtp_username');
+        $table->string('smtp_password');
+        $table->string('smtp_encryption')->nullable();
+
+        $table->string('imap_host')->nullable();
+        $table->integer('imap_port')->nullable();
+        $table->string('imap_username')->nullable();
+        $table->string('imap_password')->nullable();
+
+        $table->integer('daily_limit')->default(500);
+        $table->integer('sent_today')->default(0);
+
+        $table->timestamps();
+});
+
     }
 
     /**
